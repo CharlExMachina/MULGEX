@@ -26,7 +26,7 @@ if (!existsSync(`${low}/MacOS/playground`) || statSync(`${low}/MacOS/playground`
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>playground</string>
-<key>CFBundleIdentifier</key><string>dev.liquid-glass-electron.native-1x</string>
+<key>CFBundleIdentifier</key><string>dev.mulgex.native-1x</string>
 <key>CFBundleName</key><string>Liquid glass at 1x</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>NSHighResolutionCapable</key><false/>

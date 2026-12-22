@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos · MULGEX</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+  main { position: absolute; inset: 0; overflow: hidden; touch-action: none }
+  #photo { width: 100%; height: 100%; object-fit: cover }
+  header { position: relative; background: linear-gradient(#0006,transparent) }
+  h1 { position: absolute; left: 7%; top: 32%; margin: 0; font: min(16vw, 30svh)/1 Georgia, serif; letter-spacing: -.075em; text-shadow: 0 3px 22px #0005 }
+  #lens { position: absolute; left: 51%; top: 29%; width: min(35vw, 44svh); aspect-ratio: 1; cursor: grab }
+  button img { display: block; width: min(17vw, 76px); aspect-ratio: 1; object-fit: cover; border-radius: 24px }
+  button[aria-pressed=true] img { outline: 3px solid white; outline-offset: 2px }
+  button:hover { translate: 0 -4px }
+</style>
+<main>
+  <img id="photo" src="../assets/ponds.jpg" alt="Evaporation ponds seen from space" draggable="false">
+  <h1 aria-live="polite">Lop Nur</h1>
+  <div id="lens"></div>
+</main>
+<header><a href="./">MULGEX</a><span>NASA / Earth</span></header>
+<nav aria-label="Choose a photo"></nav>
+<script type="module">
+  import { glass } from '../../dist/liquid-glass.js';
+  const nav = document.querySelector('nav'), lens = document.querySelector('#lens');
+  const photo = document.querySelector('#photo');
+  for (const [file, name] of [['ponds', 'Lop Nur'], ['coast', 'Zapata'], ['alps', 'The Alps'], ['night', 'Moscow']]) {
+    const button = document.createElement('button'), thumb = new Image();
+    thumb.src = '../assets/' + file + '.jpg';
+    thumb.alt = name;
+    button.append(thumb);
+    button.setAttribute('aria-pressed', String(file === 'ponds'));
+    button.onclick = () => {
+      nav.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      photo.src = thumb.src;
+      photo.alt = name + ' seen from space';
+      document.querySelector('h1').textContent = name;
+    };
+    nav.append(button);
+  }
+  glass(nav, { variant: 'clear', blurAmount: 3 });
+  glass(lens, { shape: 'circle', bevelMode: 1, refraction: 2.3, zRadius: 80, chromAberration: .03 });
+  const stage = document.querySelector('main');
+  function move(event) {
+    const bounds = stage.getBoundingClientRect();
+    lens.style.left = (event.clientX - bounds.left - lens.offsetWidth / 2) + 'px';
+    lens.style.top = (event.clientY - bounds.top - lens.offsetHeight / 2) + 'px';
+  }
+  stage.onpointerdown = stage.onpointermove = move;
+</script>
+</html>

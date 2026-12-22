@@ -1,6 +1,6 @@
 // The gallery: every demo, and the playground. pnpm demo (or: pnpm demo --page=playground).
 //
-// Sandboxed, context-isolated, no preload, and a strict Content-Security-Policy in the page: liquid-glass-electron
+// Sandboxed, context-isolated, no preload, and a strict Content-Security-Policy in the page: MULGEX
 // works without loosening any of it.
 //
 // For screenshots and recordings (scripts/media.mjs makes the README's, with a faster recorder of its own):
@@ -35,7 +35,7 @@ app.whenReady().then(async () => {
   }
   const win = new BrowserWindow({
     width: W, height: H, useContentSize: true, show: false, backgroundColor: '#111',
-    title: 'liquid-glass-electron', ...place,
+    title: 'MULGEX', ...place,
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
   });
   win.webContents.on('console-message', (e) => {

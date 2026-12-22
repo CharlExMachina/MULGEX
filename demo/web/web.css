@@ -14,3 +14,13 @@ html, body { margin: 0; height: 100%; background: #0b1016; color: #fff; font: 15
 .dock button { border: 0; background: rgb(255 255 255 / .14); color: inherit; font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
 .dock button:hover { background: rgb(255 255 255 / .26); }
 :root[data-glass-theme='light'] .card { color: #10151c; }
+.bar a { color: inherit; text-decoration: none }
+.bar a:hover { text-decoration: underline }
+.card p + p { margin-top: 12px; font-size: 13px }
+@media (max-width: 850px) {
+  #stage { min-height: 640px }
+  .card { top: 16%; box-sizing: border-box; width: min(88%, 380px) }
+  .panel { top: 52%; width: 160px; height: 100px }
+  .lens { top: 61%; left: 9%; width: 120px; height: 120px }
+  .dock button { padding-inline: 12px }
+}

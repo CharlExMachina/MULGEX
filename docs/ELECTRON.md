@@ -1,4 +1,4 @@
-# Using liquid-glass-electron in an Electron app
+# Using MULGEX in an Electron app
 
 ## Loading it
 
@@ -9,14 +9,14 @@ sandboxed, context-isolated renderer with no preload.
 With a bundler (Vite, webpack, esbuild, electron-forge's templates):
 
 ```js
-import { glass, autoGlass } from 'liquid-glass-electron';
+import { glass, autoGlass } from 'mulgex';
 ```
 
 Without one, point a module script at the file. From `src/renderer/index.html` in a project root:
 
 ```html
 <script type="module">
-  import { autoGlass } from '../../node_modules/liquid-glass-electron/dist/liquid-glass.js';
+  import { autoGlass } from '../../node_modules/mulgex/dist/liquid-glass.js';
   autoGlass();
 </script>
 ```
@@ -69,7 +69,7 @@ contextBridge.exposeInMainWorld('glassEnvironment', {
 
 ```js
 // renderer
-import { setEnvironment } from 'liquid-glass-electron';
+import { setEnvironment } from 'mulgex';
 const sync = async () => setEnvironment(await window.glassEnvironment.get());
 sync();
 window.glassEnvironment.onChange(sync);

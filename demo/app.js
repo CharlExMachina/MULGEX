@@ -32,7 +32,7 @@ async function show(id) {
   const demo = await load(id);
   current = demo;
   for (const a of nav.querySelectorAll('a')) a.toggleAttribute('aria-current', a.hash === `#${id}`);
-  document.title = `${demo.title} · liquid-glass-electron`;
+  document.title = `${demo.title} · MULGEX`;
   cleanup = (await demo.render(stage)) ?? null;
   window.demoReady = true;
 }

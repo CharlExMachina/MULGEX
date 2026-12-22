@@ -1,10 +1,10 @@
-# liquid-glass-electron, for AI agents
+# MULGEX, for AI agents
 
 You can build whatever you want with this library. It's a primitive, not a set of widgets: any element can be glass;
 the glass can have any shape, come and go within an animation, flow into other glass, and every visual parameter can
 change every frame. The demos are working reference code for all of it; read them before inventing your own approach.
-They're in the repository, not the npm package: https://github.com/CharlExMachina/liquid-glass-electron/tree/main/demo/demos
-(clone it and `pnpm demo` to see them; `pnpm playground` for every option).
+They're in the repository, not the npm package: https://github.com/CharlExMachina/MULGEX/tree/main/demo/demos
+(run `pnpm demo:web` and open `/demo/` for the gallery or `/demo/#playground` for every option).
 
 ## The whole API
 
@@ -17,7 +17,7 @@ import {
   glassButton, scrollEdge,                        // Apple's button styles, scroll edges
   setEnvironment, getEnvironment, refreshAll,     // theme, Clear/Tinted, accessibility
   DEFAULTS, VARIANTS,
-} from 'liquid-glass-electron';
+} from 'mulgex';
 
 const g = glass(el, { /* options */ });   // returns a handle
 g.set({ strength: 0.4 });                 // any options; cheap enough for every frame (see "What's cheap")
@@ -26,7 +26,7 @@ g.options;                                // what's in effect
 g.destroy();                              // the element's own styles come back
 ```
 
-Types: `dist/liquid-glass.d.ts`. Every option, with its default and meaning: the README's Options tables, or
+Types: `dist/liquid-glass.d.ts`. Every option, with its default and meaning: [the options tables](REFERENCE.md#options), or
 `src/options.ts`.
 
 Options can also come from data attributes (`data-glass-refraction="0.4"`, `data-glass='{"shape":"capsule"}'`,
@@ -95,7 +95,7 @@ Options can also come from data attributes (`data-glass-refraction="0.4"`, `data
 Nothing special is needed: in Safari and Firefox each glass runs the same SVG filter over a live copy of the page
 behind it (`src/mirror.ts`), so it bends whatever the page is. Start from `demo/web/minimal.html` in the repository
 (one file, about 50 lines;
-https://github.com/CharlExMachina/liquid-glass-electron/blob/main/demo/web/minimal.html), or this:
+https://github.com/CharlExMachina/MULGEX/blob/main/demo/web/minimal.html), or this:
 
 ```html
 <img id="backdrop" src="photo.jpg" alt="">   <!-- position: fixed; inset: 0; width/height: 100%; object-fit: cover; z-index: -1 -->
@@ -108,7 +108,7 @@ https://github.com/CharlExMachina/liquid-glass-electron/blob/main/demo/web/minim
 ```
 
 (`dist/liquid-glass.iife.js` is the same as a classic script, `window.LiquidGlass`; the `.min.js` of either is the
-same, smaller. With a bundler: `import { autoGlass } from 'liquid-glass-electron'`.)
+same, smaller. With a bundler: `import { autoGlass } from 'mulgex'`.)
 
 1. **Serve the page over http(s).** Chrome loads no ES module from `file://`.
 2. **The copy is inert.** It's a clone of the body in a shadow root, hidden from assistive technology, with its own

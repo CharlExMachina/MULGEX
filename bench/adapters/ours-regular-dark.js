@@ -1,4 +1,4 @@
-// liquid-glass-electron's Apple variant: variant 'regular', in the dark.
+// MULGEX's Apple variant: variant 'regular', in the dark.
 import { glass, setEnvironment } from '../../dist/liquid-glass.js';
 export default async (els) => {
   setEnvironment({ dark: true });

@@ -1,4 +1,4 @@
-// liquid-glass-electron at its defaults (liquidglass's, colour fringing on).
+// MULGEX at its defaults (liquidglass's, colour fringing on).
 import { glass } from '../../dist/liquid-glass.js';
 export default async (els) => {
   for (const el of els) glass(el, { cornerRadius: Number(el.dataset.radius) });

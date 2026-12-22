@@ -1,4 +1,4 @@
-// liquid-glass-electron at its defaults, every glass element in one glassGroup (one backdrop filter bends them all).
+// MULGEX at its defaults, every glass element in one glassGroup (one backdrop filter bends them all).
 import { glassGroup } from '../../dist/liquid-glass.js';
 export default async (els) => {
   const g = glassGroup([]);

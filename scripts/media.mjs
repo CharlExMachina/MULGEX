@@ -58,7 +58,7 @@ async function recorder() {
   }
   const [W, H] = arg('size', '1180x760').split('x').map(Number);
   const win = new BrowserWindow({
-    width: W, height: H, useContentSize: true, show: false, backgroundColor: '#111', title: 'liquid-glass-electron', ...place,
+    width: W, height: H, useContentSize: true, show: false, backgroundColor: '#111', title: 'MULGEX', ...place,
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
   });
   const errors = [];
