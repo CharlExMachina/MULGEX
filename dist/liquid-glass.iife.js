@@ -2769,7 +2769,11 @@ ${inner}
         this.paint.style.setProperty("border-image", this.layer ? "" : this.saved["border-image"] || "");
         return;
       }
-      if (this.layer || getComputedStyle(this.el).borderTopStyle === "none") {
+      if (this.layer && CSS.supports("-moz-appearance", "none")) {
+        this.layer.style.borderStyle = "solid";
+        this.layer.style.borderColor = "transparent";
+        this.layer.style.borderWidth = "1px";
+      } else if (this.layer || getComputedStyle(this.el).borderTopStyle === "none") {
         this.paint.style.setProperty("border-style", "solid");
         this.paint.style.setProperty("border-width", "0");
       }

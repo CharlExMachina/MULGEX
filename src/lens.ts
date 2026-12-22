@@ -1173,9 +1173,13 @@ export class Lens {
       this.paint.style.setProperty('border-image', this.layer ? '' : this.saved['border-image'] || '');
       return;
     }
-    // border-image needs a border style to be drawn at all (any width, even 0); without a border of its own, the
-    // element gets a solid one 0 px wide, so its layout doesn't move (the layer never has one)
-    if (this.layer || getComputedStyle(this.el).borderTopStyle === 'none') {
+    // Firefox can skip the entire rim image on a zero-width border. Give its absolute border-box layer a
+    // transparent border. The image width below stays explicit, and the host's layout never changes.
+    if (this.layer && CSS.supports('-moz-appearance', 'none')) {
+      this.layer.style.borderStyle = 'solid';
+      this.layer.style.borderColor = 'transparent';
+      this.layer.style.borderWidth = '1px';
+    } else if (this.layer || getComputedStyle(this.el).borderTopStyle === 'none') {
       this.paint.style.setProperty('border-style', 'solid');
       this.paint.style.setProperty('border-width', '0');
     }
