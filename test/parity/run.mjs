@@ -166,6 +166,24 @@ async function shoot(session, c, flags = '') {
   const ready = await until(`${c?.name ?? 'the page without glass'} drawn in ${session.name}`, () => value(session, `window.ready?.n === ${n} ? window.ready : null`).catch(() => null))
     .catch(async (e) => Promise.reject(new Error(`${e.message} (the page got to: ${await value(session, 'window.stage').catch(() => 'nothing it could say')})`)));
   if (ready.error) throw new Error(`${c?.name ?? 'the page without glass'}: the page failed: ${ready.error}`);
+  const capture = () => captureScene(session, ready);
+  let image = await capture();
+  // Firefox's window can still be painting the SVG images after the page signals ready.
+  // Require identical consecutive frames of this static scene before scoring it, even in the self-check.
+  if (session.name === 'firefox') {
+    const label = c?.name ?? 'backdrop';
+    await until(`stable Firefox capture of ${label}`, async () => {
+      const next = await capture();
+      if (Buffer.compare(image.data, next.data) === 0) return true;
+      console.log(`Firefox: ${label} changed after ready, waiting for a stable frame`);
+      image = next;
+      return false;
+    }, 10000);
+  }
+  return { image, ready };
+}
+
+async function captureScene(session, ready) {
   const shot = await session.screenshot(), d = session.dpr, [vw, vh] = ready.viewport;
   if (ready.dpr !== d || shot.width !== Math.round(vw * d) || shot.height !== Math.round(vh * d)) {
     throw new Error(`${session.name}'s screenshot is ${shot.width} × ${shot.height}, not its ${vw} × ${vh} viewport at ${d}× (the page says ${ready.dpr}×)`);
@@ -173,7 +191,7 @@ async function shoot(session, c, flags = '') {
   // the scene has no flat colour across the whole viewport: a screenshot that does is a window the browser didn't paint
   const px = shot.data.subarray(0, 4);
   if (shot.data.every((v, i) => v === px[i % 4])) throw new Error(`${session.name}'s screenshot is one flat colour (${[...px.subarray(0, 3)]}): it didn't paint its window`);
-  return { image: crop(shot, 0, 0, SCENE.width * d, SCENE.height * d), ready };
+  return crop(shot, 0, 0, SCENE.width * d, SCENE.height * d);
 }
 
 /** A case's clip of the scene, at `dpr`. */
