@@ -150,8 +150,9 @@ filters, chained: the first smooths the backdrop, and the second bends its outpu
 The map is drawn in the second, once for each pass: since Chromium 158, a displacement whose map is read from the
 backdrop, or from the output of the filter before it, bends nothing.
 
-**Light doesn't bend**, so Fresnel, specular, edge light, the fill and (for free shapes) the shadow are a `border-image`,
-painted once and kept. A rounded rectangle's is a 9-slice, so a resize only moves it.
+**Light doesn't bend.** MULGEX paints the Fresnel and specular highlights, edge light, fill and free-shape shadow
+as a `border-image`. For rounded glass over a live page copy, Firefox can skip the border image. MULGEX draws
+the same nine slices on a canvas there and updates it when the size settles.
 
 `strength`, refraction, fringe, frost, colour, light and shadow are attributes and styles on nodes that already exist,
 so changing them, even every frame, rebuilds nothing.
@@ -409,7 +410,7 @@ liquidglass's look is two; its blur fill and dark cap add nodes Skia draws with 
   content, so the inner one sees through it, as Apple's does), but inside such glass, keep a `mix-blend-mode` in an
   element of its own (`isolation: isolate` on its parent): blending isolates the outer glass, which then sees nothing
   behind it.
-- **A glass element's own border isn't drawn**: the light is a `border-image`. Its border width still lays out. Use
+- **A glass element's own border isn't drawn.** Its border width still lays out. Use
   `edgeHighlight` instead of a border.
 - **Bending samples the nearest pixel** (that's Chromium's feDisplacementMap), so the backdrop is smoothed slightly
   first: at 2× as macOS's glass samples it (a copy at one sample per point, which spreads a pixel over four), at 1× by

@@ -83,7 +83,7 @@ Options can also come from data attributes (`data-glass-refraction="0.4"`, `data
    inside glass itself is fine (the outer one paints on a layer behind its content, and the inner sees through it).
 2. **No `opacity` < 1, `filter`, `mask`, `clip-path` or `mix-blend-mode` on an ancestor** of glass: the bending turns
    off. Fade glass with its own `opacity` or `strength`.
-3. **The element's own border isn't drawn** (the light is a `border-image`). Use `edgeHighlight`.
+3. **The element's own border isn't drawn**. Use `edgeHighlight`.
 4. **Glass needs something behind it** to look like glass: photos, colour, text. Over a flat colour it's just a tint.
 5. **Only Chromium's compositor bends whatever is behind the glass** (Electron is Chromium). In Safari and Firefox
    the glass runs the same filter over a live copy of the page behind it (`[data-lg-layer="mirror"]`, inert, in a
