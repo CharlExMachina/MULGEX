@@ -1,9 +1,9 @@
 ---
-name: verify-liquid-glass-electron
-description: Drive liquid-glass-electron the way its users see it and keep the evidence. Use to prove a change to the glass works, in Electron (Chromium's compositor) or in Safari and Firefox (the same filter over a live copy of the page).
+name: verify-mulgex
+description: Drive MULGEX the way its users see it and keep the evidence. Use to prove a change to the glass works, in Electron (Chromium's compositor) or in Safari and Firefox (the same filter over a live copy of the page).
 ---
 
-# Verify liquid-glass-electron
+# Verify MULGEX
 
 The library draws glass on elements of a page. Its users see it in two places: an Electron (or Chrome) window, where
 the compositor bends whatever is behind the glass, and Safari or Firefox, where the glass's filter bends a live copy

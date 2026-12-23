@@ -1,18 +1,20 @@
 {
-  "name": "liquid-glass-electron",
+  "name": "mulgex",
   "version": "0.2.0",
-  "description": "Liquid glass for Electron: Chromium's compositor bends the real pixels behind an element, with liquidglass's optics and Apple's Liquid Glass knobs. No render loop, no dependencies.",
+  "description": "MULGEX (Mega Ultra Liquid Glass EX) brings Liquid Glass to the web with live refraction, animated shapes and no runtime dependencies.",
   "license": "MIT",
   "author": {
     "name": "Carlos Eduardo Pérez Villanueva"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CharlExMachina/liquid-glass-electron.git"
+    "url": "git+https://github.com/CharlExMachina/MULGEX.git"
   },
-  "homepage": "https://github.com/CharlExMachina/liquid-glass-electron#readme",
-  "bugs": "https://github.com/CharlExMachina/liquid-glass-electron/issues",
+  "homepage": "https://github.com/CharlExMachina/MULGEX#readme",
+  "bugs": "https://github.com/CharlExMachina/MULGEX/issues",
   "keywords": [
+    "web",
+    "javascript",
     "electron",
     "liquid glass",
     "glass",
@@ -41,6 +43,7 @@
     "src",
     "docs/AGENTS.md",
     "docs/APPLE.md",
+    "docs/REFERENCE.md",
     "docs/ELECTRON.md",
     "README.md",
     "LICENSE"

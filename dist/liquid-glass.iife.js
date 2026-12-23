@@ -192,7 +192,7 @@ var LiquidGlass = (() => {
         try {
           Object.assign(out, JSON.parse(main));
         } catch {
-          console.warn("liquid-glass-electron: data-glass is not valid JSON:", main);
+          console.warn("MULGEX: data-glass is not valid JSON:", main);
         }
       } else if (main in VARIANTS) {
         out.variant = main;
@@ -1883,6 +1883,7 @@ ${inner}
     filterCss = "none";
     structure = "";
     following = 0;
+    lightCanvas = null;
     lightUrl = null;
     // the bending passes: one, or with fringing red's, green's and blue's (`channel` 0, 1, 2); each with its source's move,
     // or, bending a copy of the page, its own map, read in tiles where it has them (see tile)
@@ -2733,9 +2734,26 @@ ${inner}
       const scale = Math.min(2, Math.ceil(devicePixelRatio || 1));
       const lighting = { fresnel: o.fresnel, edge: o.edgeHighlight, specular: o.specular };
       const fill = o.fill ? parseColour(o.fill, o.opacity) : null;
-      const key = [...radii, zR, shortHalf, lighting.fresnel, lighting.edge, lighting.specular, scale, o.opacity, o.variant === "identity" ? 1 : 0].map((v) => Math.round(v * 4) / 4).join(":") + `|${fill}`;
+      const canvas2 = this.mirror && CSS.supports("-moz-appearance", "none");
+      const key = [...radii, zR, shortHalf, lighting.fresnel, lighting.edge, lighting.specular, scale, o.opacity, o.variant === "identity" ? 1 : 0].map((v) => Math.round(v * 4) / 4).join(":") + `|${fill}` + (canvas2 ? `|canvas:${w}x${h}` : "");
       if (key === this.lightKey) return Promise.resolve(() => this.applyLight());
       this.lightKey = key;
+      if (canvas2) {
+        const img = o.variant === "identity" ? null : lightImage(radii, zR, shortHalf, lighting, scale, fill);
+        return Promise.resolve(() => {
+          if (this.lightKey !== key || !this.layer) return;
+          this.lightUrl = null;
+          if (img) {
+            const target = this.lightCanvas ??= document.createElement("canvas");
+            paintSlices(target, img, Math.round(w * scale), Math.round(h * scale));
+            if (target.parentNode !== this.layer) this.layer.append(target);
+          } else {
+            this.lightCanvas?.remove();
+            this.lightCanvas = null;
+          }
+          this.applyLight();
+        });
+      }
       let hit = lightCache.get(key);
       if (hit === void 0) {
         const img = o.variant === "identity" ? null : lightImage(radii, zR, shortHalf, lighting, scale, fill);
@@ -2756,6 +2774,15 @@ ${inner}
      */
     applyLight() {
       const light = this.lightUrl, s = this.amount();
+      if (this.lightCanvas) {
+        if (!light && this.mirror && this.layer && !this.isFree()) {
+          this.layer.style.removeProperty("border-image");
+          this.lightCanvas.style.opacity = String(s * this.options.opacity);
+          return;
+        }
+        this.lightCanvas.remove();
+        this.lightCanvas = null;
+      }
       const image2 = (url, empty) => s >= 1 ? `url(${url})` : `-webkit-cross-fade(url(${empty}), url(${url}), ${+(s * 100).toFixed(2)}%)`;
       if (light?.field) {
         const b = light.box, at = `${b.x}px ${b.y}px`, size = `${b.w}px ${b.h}px`;
@@ -3084,6 +3111,35 @@ ${inner}
       for (const a of ["data-lg-pressable", "data-lg-interactive", "data-lg-floating", "data-lg-dragging"]) this.el.removeAttribute(a);
     }
   };
+  function paintSlices(target, img, w, h) {
+    const source = document.createElement("canvas");
+    source.width = img.width;
+    source.height = img.height;
+    source.getContext("2d").putImageData(new ImageData(img.data, img.width, img.height), 0, 0);
+    target.width = w;
+    target.height = h;
+    target.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
+    const ctx = target.getContext("2d");
+    const edge = Math.min(img.slice, w / 2, h / 2);
+    const src = [0, img.slice, img.width - img.slice, img.width];
+    const x = [0, edge, w - edge, w], y = [0, edge, h - edge, h];
+    for (let j = 0; j < 3; j++) {
+      for (let i = 0; i < 3; i++) {
+        if (x[i] === x[i + 1] || y[j] === y[j + 1]) continue;
+        ctx.drawImage(
+          source,
+          src[i],
+          src[j],
+          src[i + 1] - src[i],
+          src[j + 1] - src[j],
+          x[i],
+          y[j],
+          x[i + 1] - x[i],
+          y[j + 1] - y[j]
+        );
+      }
+    }
+  }
   var paths = /* @__PURE__ */ new Map();
   function pathField(d, box, w, h) {
     const k = `${d}|${box}|${Math.round(w)}x${Math.round(h)}`;

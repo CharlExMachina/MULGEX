@@ -270,7 +270,7 @@ export function fromData(el: HTMLElement): Partial<GlassOptions> {
       try {
         Object.assign(out, JSON.parse(main));
       } catch {
-        console.warn('liquid-glass-electron: data-glass is not valid JSON:', main);
+        console.warn('MULGEX: data-glass is not valid JSON:', main);
       }
     } else if (main in VARIANTS) {
       out.variant = main;

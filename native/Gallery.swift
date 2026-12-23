@@ -152,7 +152,7 @@ struct Sidebar: View {
           .fill(AngularGradient(colors: [Color(hex: 0x64d2ff), Color(hex: 0x5e5ce6), Color(hex: 0xff375f), Color(hex: 0xffd60a), Color(hex: 0x64d2ff)], center: .center, angle: .degrees(210 - 90)))
           .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.white.opacity(0.5), lineWidth: 1))
           .frame(width: 20, height: 20)
-        Text("liquid glass").font(.system(size: 15, weight: .bold)).tracking(-0.15)
+        Text("MULGEX").font(.system(size: 15, weight: .bold)).tracking(-0.15)
       }
       .padding(.horizontal, 8)
       .padding(.bottom, 12)

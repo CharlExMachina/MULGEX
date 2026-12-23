@@ -1,11 +1,11 @@
-// liquid-glass-electron: liquid glass for Electron (and Chromium), bent by the compositor.
+// MULGEX: Mega Ultra Liquid Glass EX — Liquid Glass for the web.
 //
-//   import { glass } from 'liquid-glass-electron';
+//   import { glass } from 'mulgex';
 //   glass(document.querySelector('.toolbar'), { blurAmount: 0.3 });
 //
 // or declaratively, for every element with data-glass now and later:
 //
-//   import { autoGlass } from 'liquid-glass-electron';
+//   import { autoGlass } from 'mulgex';
 //   autoGlass();   // <nav data-glass="regular" data-glass-floating>
 import { installStyles } from './dom.ts';
 import { GlassContainer, type ContainerOptions } from './container.ts';

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music · MULGEX</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+  body { background: radial-gradient(ellipse at 15% 90%, #741776, transparent 60%), linear-gradient(125deg, #ffb467, #ff5238 56%, #ed2680) }
+  main { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+  .record {
+    position: absolute; left: 50%; top: 51%; translate: -50% -50%; width: min(89vw, 75svh); aspect-ratio: 1;
+    border-radius: 50%; box-shadow: 0 24px 44px #39042799, inset 0 0 0 5px #17111c;
+    background: repeating-radial-gradient(#0003 0 1px, transparent 1px 4px),
+      repeating-conic-gradient(from 36deg, #100e1b, #423349 27deg, #17121e 45deg, #080711 112deg, #523347 150deg, #100e1b 180deg);
+  }
+  .label {
+    position: absolute; inset: 29%; border-radius: 50%; background: radial-gradient(circle,#150e22 4%,transparent 4.5%), linear-gradient(145deg,#ffcd58,#ff4c28 64%,#ec2889);
+    text-align: center; padding-top: 8%; font: italic bold min(6vw, 5svh) Georgia,serif; letter-spacing: -.06em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .record { animation: spin 12s linear infinite paused }
+    .playing .record { animation-play-state: running }
+    @keyframes spin { to { rotate: 360deg } }
+  }
+  nav { width: min(420px, 92%); padding: 22px 26px; flex-wrap: wrap; justify-content: center; gap: 14px }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -.04em }
+  section { flex: 1 }
+  small { opacity: .8 }
+  button { width: 30px; height: 44px }
+  svg { width: 24px; fill: currentColor }
+  #play { width: 54px; height: 54px; border-radius: 50%; background: white; color: #331334; display: grid; place-items: center }
+  input { width: 100%; accent-color: white; cursor: pointer; margin: 0 }
+  @media (max-aspect-ratio: 3/4) { .record { width: min(118vw, 65svh); top: 54% } }
+  @media (max-width: 400px) { nav { padding: 18px; gap: 8px } h1 { font-size: 19px } }
+</style>
+<header><a href="./">MULGEX</a> <span>Studio / 01</span></header>
+<main><div class="record"><div class="label">Stereo</div></div></main>
+<nav aria-label="Playback">
+  <section><h1 aria-live="polite">Solar Drift</h1><small>Synth sessions</small></section>
+  <button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M3 4h3v16H3zM21 4 6 12l15 8z"/></svg></button>
+  <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M5 2v20l16-10z"/></svg></button>
+  <button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M18 4h3v16h-3zM3 4l15 8-15 8z"/></svg></button>
+  <input type="range" aria-label="Volume" value="45">
+</nav>
+<script type="module">
+  import { glass, setEnvironment } from '../../dist/liquid-glass.js';
+  setEnvironment({ dark: true });
+  glass(document.querySelector('nav'), { variant: 'regular', blurAmount: 6 });
+  const tracks = [
+    ['Solar Drift', [0, 7, 12, 16, 14, 12, 7, 4]],
+    ['Blue Hour', [2, 9, 17, 21, 19, 12, 9, 5]],
+    ['Afterglow', [-3, 4, 9, 12, 16, 9, 7, 4]],
+  ];
+  const volume = document.querySelector('input'), play = document.querySelector('#play');
+  let audio, output, timer, index = 0, step = 0;
+  function note() {
+    const tone = audio.createOscillator(), envelope = audio.createGain(), now = audio.currentTime;
+    tone.frequency.value = 220 * 2 ** (tracks[index][1][step++ % 8] / 12);
+    envelope.gain.setValueAtTime(0, now);
+    envelope.gain.linearRampToValueAtTime(.22, now + .035);
+    envelope.gain.exponentialRampToValueAtTime(.001, now + 1.2);
+    tone.connect(envelope).connect(output);
+    tone.start();
+    tone.stop(now + 1.2);
+  }
+  function select(delta) {
+    index = (index + delta + tracks.length) % tracks.length;
+    step = 0;
+    document.querySelector('h1').textContent = tracks[index][0];
+    document.querySelector('header span').textContent = 'Studio / 0' + (index + 1);
+    document.querySelector('.label').style.filter = 'hue-rotate(' + index * 100 + 'deg)';
+  }
+  document.querySelector('#prev').onclick = () => select(-1);
+  document.querySelector('#next').onclick = () => select(1);
+  volume.oninput = () => { if (output) output.gain.value = volume.value / 100; };
+  play.onclick = () => {
+    if (!audio) {
+      audio = new AudioContext();
+      output = audio.createGain();
+      output.connect(audio.destination);
+      volume.oninput();
+    }
+    const playing = document.body.classList.toggle('playing');
+    if (playing) {
+      audio.resume();
+      note();
+      timer = setInterval(note, 310);
+    } else clearInterval(timer);
+    play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    play.querySelector('path').setAttribute('d', playing ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M5 2v20l16-10z');
+  };
+</script>
+</html>

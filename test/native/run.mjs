@@ -216,5 +216,5 @@ figure{margin:0}img{max-width:420px;display:block;border-radius:6px}figcaption{c
 <h1>This library's glass against macOS ${esc(index.macos)}'s</h1>
 <p>Mean difference per channel, 0..255, inside the glass, in its outermost 24 device px (rim), within 2 px of its edge, and 2–40 px outside it (near); the 95th percentile and the mean signed difference inside. The references were captured ${esc(index.captured)} on ${esc(index.label)} (${esc(index.display)}, ${esc(index.scale)}×). The difference is 4× brighter, red past 32 levels.</p>
 ${rows.map(({ c, res, bad }) => `<h2 class="${bad.length ? 'bad' : ''}">${esc(c.name)}: ${esc(fmt(res))}${bad.length ? ` (${esc(bad.join('; '))})` : ''}</h2>
-<div class="row">${fig(`../reference/${c.name}.png`, 'macOS (SwiftUI glassEffect)')}${fig(`${c.name}.png`, 'liquid-glass-electron')}${fig(`${c.name}-diff.png`, 'difference')}</div>`).join('\n')}`;
+<div class="row">${fig(`../reference/${c.name}.png`, 'macOS (SwiftUI glassEffect)')}${fig(`${c.name}.png`, 'MULGEX')}${fig(`${c.name}-diff.png`, 'difference')}</div>`).join('\n')}`;
 }

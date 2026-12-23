@@ -49,6 +49,7 @@ export declare class Lens {
     private filterCss;
     private structure;
     private following;
+    private lightCanvas;
     private lightUrl;
     private passes;
     private fringeMaps;
